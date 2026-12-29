@@ -116,20 +116,65 @@ async function pool(items, worker, conc) {
 
 /** 扫描主入口：返回命中 CMS 接口的站点 */
 async function scanHpp() {
-  const manifest = JSON.parse(await get('/subs/vod.json'));
-  const plugins = Array.isArray(manifest.plugins) ? manifest.plugins : [];
-  if (!plugins.length) throw new Error('manifest 里没有 plugins');
+  const manifestPath = '/subs/vod.json';
+  const manifestUrl =
+    `https://raw.githubusercontent.com/${REPO}/${TAG}${manifestPath}`;
+
+  const manifest = JSON.parse(await get(manifestPath));
+
+  const plugins =
+    manifest.plugins ||
+    manifest.list ||
+    manifest.items ||
+    (Array.isArray(manifest) ? manifest : []);
+
+  if (!plugins.length) {
+    throw new Error('manifest 里没有 plugins');
+  }
 
   // 拉每个插件的 JS，提取域名
   const metas = await pool(plugins, async (p) => {
-    const file = /\.js$/.test(p.url) ? p.url : `plugins/${p.id}.js`;
+    const rawUrl = String(
+      p.url || `plugins/${p.id}.js`
+    ).trim();
+
+    let src;
+
     try {
-      const src = await get('/' + file.replace(/^\//, ''));
+      if (/^https?:\/\//i.test(rawUrl)) {
+        // 完整 URL 不拼 GitHub 镜像
+        src = await requestText(rawUrl, HPP_TIMEOUT, UA);
+      } else {
+        // 相对路径以 manifest.json 所在目录为基准
+        const pluginUrl = new URL(rawUrl, manifestUrl).href;
+        const pathname = new URL(pluginUrl).pathname;
+
+        // 兼容镜像前缀：get() 会自动拼接 BASES
+        const relativePath = pathname.replace(
+          new URL(
+            `https://raw.githubusercontent.com/${REPO}/${TAG}`
+          ).pathname,
+          ''
+        );
+
+        src = await get(relativePath);
+      }
+
       return { ...metaOf(src), listed: p };
     } catch (e) {
-      return { id: p.id, name: p.name, mature: false, site: '', linkDomains: [], error: e.message };
+      return {
+        id: p.id,
+        name: p.name,
+        mature: false,
+        site: '',
+        linkDomains: [],
+        error: e.message,
+      };
     }
   }, CONC);
+
+  // 后面的代码保持不变
+
 
   // 汇总 origin，去重
   const originMap = new Map();
