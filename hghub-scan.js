@@ -116,7 +116,7 @@ async function pool(items, worker, conc) {
 
 /** 扫描主入口：返回命中 CMS 接口的站点 */
 async function scanHpp() {
-  const manifest = JSON.parse(await get('/manifest.json'));
+  const manifest = JSON.parse(await get('/subs/vod.json'));
   const plugins = Array.isArray(manifest.plugins) ? manifest.plugins : [];
   if (!plugins.length) throw new Error('manifest 里没有 plugins');
 
