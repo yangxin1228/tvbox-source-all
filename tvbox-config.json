@@ -565,28 +565,6 @@
       "group": "影视"
     },
     {
-      "key": "cms_360zy_com",
-      "name": "🎬360 资源",
-      "type": 1,
-      "api": "https://360zy.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "ext": "",
-      "group": "影视"
-    },
-    {
-      "key": "cms_iqiyizyapi_com",
-      "name": "🎬-爱奇艺-",
-      "type": 1,
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "ext": "",
-      "group": "影视"
-    },
-    {
       "key": "cms_ikunzyapi_com",
       "name": "🎬iKun资源",
       "type": 1,
