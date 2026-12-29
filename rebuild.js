@@ -78,13 +78,34 @@ async function fetchMerge() {
       const cfg = parseConfig(await requestText(url, TIMEOUT));
       const sites = cfg.api_site || {};
       let added = 0;
-      for (const [key, v] of Object.entries(sites)) {
-        const h = normHost(v.api);
-        if (seen.has(h)) continue;
-        seen.add(h);
-        merged.api_site[key] = v;
-        added++;
-      }
+const adultPattern =
+  /🔞|成人|色情|情色|18\+|r18|nsfw|mature|adult|porn|hanime|xhamster|madou|hkdoll|avtoday|jin18|番号|黑料|蜜桃|春色|黄色|大奶|色猫|丝袜|精品资源/i;
+
+for (const [key, v] of Object.entries(sites)) {
+  const text = [
+    key,
+    v.name,
+    v.api,
+    v.detail,
+    v.remark,
+    v.type,
+    Array.isArray(v.tags) ? v.tags.join(',') : v.tags,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  if (adultPattern.test(text)) {
+    continue;
+  }
+
+  const h = normHost(v.api);
+  if (seen.has(h)) continue;
+  seen.add(h);
+  merged.api_site[key] = v;
+  added++;
+}
+
       stat.push({ source: name, total: Object.keys(sites).length, added });
       console.log(`  源 ${name.padEnd(18)} ${Object.keys(sites).length} 站, 新增 ${added}`);
     } catch (e) {
