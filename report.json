@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-29T13:17:34.522Z",
+  "built_at": "2026-12-29T13:22:40.590Z",
   "sources": [
     {
       "source": "hafrey1",
@@ -22,11 +22,6 @@
       "added": 1
     },
     {
-      "source": "hafrey1-jin18",
-      "total": 28,
-      "added": 0
-    },
-    {
       "source": "hafrey1-jingjian",
       "total": 47,
       "added": 0
@@ -38,16 +33,16 @@
     }
   ],
   "merged": 83,
-  "alive": 54,
+  "alive": 55,
   "rows": [
     {
       "key": "iqiyizyapi.com",
       "name": "🎬-爱奇艺-",
       "api": "https://iqiyizyapi.com/api.php/provide/vod",
       "detail": "https://iqiyizyapi.com",
-      "ok": false,
-      "total": 0,
-      "note": "timeout"
+      "ok": true,
+      "total": 73090,
+      "note": "ok"
     },
     {
       "key": "dbzy.tv",
@@ -64,7 +59,7 @@
       "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
       "detail": "https://mtzy.me",
       "ok": true,
-      "total": 156022,
+      "total": 156023,
       "note": "ok"
     },
     {
@@ -74,7 +69,7 @@
       "detail": "https://wolongzyw.com",
       "ok": false,
       "total": 0,
-      "note": "Unexpected token '<', \"<!-- 70926\"... is not valid JSON"
+      "note": "Unexpected token '<', \"<!-- 31578\"... is not valid JSON"
     },
     {
       "key": "ikunzy.com",
@@ -109,7 +104,7 @@
       "api": "https://cj.lzcaiji.com/api.php/provide/vod",
       "detail": "https://cj.lzcaiji.com",
       "ok": true,
-      "total": 170610,
+      "total": 170612,
       "note": "ok"
     },
     {
@@ -298,7 +293,7 @@
       "api": "https://cj.lziapi.com/api.php/provide/vod",
       "detail": "https://lzizy.net",
       "ok": true,
-      "total": 170610,
+      "total": 170612,
       "note": "ok"
     },
     {
@@ -361,7 +356,7 @@
       "api": "https://suoniapi.com/api.php/provide/vod",
       "detail": "https://suonizy.net",
       "ok": true,
-      "total": 152287,
+      "total": 152286,
       "note": "ok"
     },
     {
@@ -442,7 +437,7 @@
       "api": "https://api.xiaojizy.live/provide/vod",
       "detail": "https://xiaojizy.live",
       "ok": true,
-      "total": 87078,
+      "total": 1,
       "note": "ok"
     },
     {
@@ -550,7 +545,7 @@
       "api": "https://thzy1.me/api.php/provide/vod",
       "detail": "https://thzy8.me",
       "ok": true,
-      "total": 159780,
+      "total": 159783,
       "note": "ok"
     },
     {
@@ -559,7 +554,7 @@
       "api": "https://www.jingpinx.com/api.php/provide/vod",
       "detail": "https://www.jingpinx.com",
       "ok": true,
-      "total": 74374,
+      "total": 74377,
       "note": "ok"
     },
     {
@@ -587,7 +582,7 @@
       "detail": "https://www.xxibaozyw.com",
       "ok": false,
       "total": 0,
-      "note": "Unexpected token '<', \"<!-- 39163\"... is not valid JSON"
+      "note": "Unexpected token '<', \"<!-- 19997\"... is not valid JSON"
     },
     {
       "key": "xiangjiaozyw.com",
@@ -596,7 +591,7 @@
       "detail": "https://www.xiangjiaozyw.com",
       "ok": false,
       "total": 0,
-      "note": "Unexpected token '<', \"<!-- 18357\"... is not valid JSON"
+      "note": "Unexpected token '<', \"<!-- 37009\"... is not valid JSON"
     },
     {
       "key": "www.msnii.com",
@@ -677,7 +672,7 @@
       "detail": "https://collect.wolongzyw.com",
       "ok": false,
       "total": 0,
-      "note": "Unexpected token '<', \"<!-- 18520\"... is not valid JSON"
+      "note": "Unexpected token '<', \"<!-- 41358\"... is not valid JSON"
     },
     {
       "key": "zy.sh0o.cn",
@@ -776,7 +771,7 @@
       "detail": "https://siwazyw.tv",
       "ok": false,
       "total": 0,
-      "note": "write EPROTO C0DC330EBC7F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:1601:SSL alert number 80\n"
+      "note": "write EPROTO C0BC0FF2977F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:1601:SSL alert number 80\n"
     },
     {
       "key": "www.yytv4.cc",
