@@ -23,9 +23,9 @@ const SOURCES = [
   ['hafrey1-jsd', 'https://cdn.jsdelivr.net/gh/hafrey1/LunaTV-config@main/LunaTV-config.json'],
   ['cunhappy', 'https://raw.githubusercontent.com/cunhappy/LunaTV-config/main/LunaTV-config.json'],
   ['Asterism', 'https://gitea.com/Asterism/LunaTV-config/raw/branch/main/LunaTV-config.json'],
-  ['hafrey1-jin18', 'https://raw.githubusercontent.com/hafrey1/LunaTV-config/main/jin18.txt'],
   ['hafrey1-jingjian', 'https://raw.githubusercontent.com/hafrey1/LunaTV-config/main/jingjian.txt'],
 ];
+
 
 function b58decode(s) {
   s = s.trim();
